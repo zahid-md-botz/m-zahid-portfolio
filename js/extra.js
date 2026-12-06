@@ -1,0 +1,69 @@
+/* Cinematic loader (10-12s) + hanging ID card + music player */
+(function () {
+  const $ = (s) => document.querySelector(s), S = window.SITE || {};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- LOADER ---------- */
+  const L = document.createElement('div'); L.id = 'zl';
+  L.innerHTML = '<canvas></canvas><div class="zl-box"><div class="zl-txt">Loading</div><div class="zl-pct"><b>0</b><i>%</i></div><div class="zl-bar"><span></span></div></div><button class="zl-skip" type="button">Skip</button>';
+  document.body.appendChild(L); document.documentElement.classList.add('zl-lock');
+  const cv = L.querySelector('canvas'), g = cv.getContext('2d'); let W, H, D = Math.min(2, devicePixelRatio || 1);
+  const size = () => { W = cv.width = innerWidth * D; H = cv.height = innerHeight * D; }; size(); addEventListener('resize', size);
+  const N = innerWidth < 700 ? 4 : 6, cur = Array.from({ length: N }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, tx: 0, ty: 0, c: ['#ff2a3d', '#4da3ff', '#ffd23f', '#3ddc97', '#c084fc', '#ff8a3c'][i % 6], tr: [] }));
+  const pick = (a) => { a.tx = (.1 + Math.random() * .8) * W; a.ty = (.12 + Math.random() * .76) * H; };
+  cur.forEach(pick); let tmr = 0;
+  const DUR = reduce ? 3000 : 11000; let t0 = performance.now(), done = false;
+  const ease = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  function frame(now) {
+    if (done) return; const p = Math.min(1, (now - t0) / DUR), v = Math.round(ease(p) * 100);
+    L.querySelector('.zl-pct b').textContent = v; L.querySelector('.zl-bar span').style.transform = `scaleX(${ease(p)})`;
+    g.clearRect(0, 0, W, H); tmr += 16; if (tmr > 1400) { tmr = 0; cur.forEach((a) => { if (Math.random() > .4) pick(a); }); }
+    cur.forEach((a) => {
+      a.x += (a.tx - a.x) * .035; a.y += (a.ty - a.y) * .035; a.tr.push([a.x, a.y]); if (a.tr.length > 18) a.tr.shift();
+      g.strokeStyle = a.c; g.globalAlpha = .25; g.lineWidth = 2 * D; g.beginPath(); a.tr.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+      g.globalAlpha = .9; g.fillStyle = a.c; g.save(); g.translate(a.x, a.y); g.scale(D * 1.1, D * 1.1);
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 17); g.lineTo(4.5, 13); g.lineTo(8, 20); g.lineTo(11, 18.5); g.lineTo(7.5, 12); g.lineTo(13, 12); g.closePath(); g.fill(); g.restore();
+    });
+    if (p >= 1) return finish(); requestAnimationFrame(frame);
+  }
+  function finish() { if (done) return; done = true; L.classList.add('out'); document.documentElement.classList.remove('zl-lock'); setTimeout(() => L.remove(), 900); dispatchEvent(new CustomEvent('zl:done')); }
+  L.querySelector('.zl-skip').onclick = finish; addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); });
+  requestAnimationFrame(frame);
+
+  /* ---------- HANGING ID CARD ---------- */
+  const hero = $('#home'), ph = $('#heroPhoto');
+  if (hero && ph) {
+    ph.classList.add('has-card');
+    const c = document.createElement('div'); c.className = 'zlan';
+    c.innerHTML = `<div class="zl-sw"><div class="zl-strap"><span>ZAHID TECHX • ZAHID TECHX • ZAHID TECHX • ZAHID TECHX</span></div><div class="zl-clip"></div>
+<div class="zl-card"><div class="zl-hole"></div><img src="${S.photo || 'assets/img/profile.webp'}" alt="${S.name}"/><div class="zl-dev">DEVELOPER</div><div class="zl-nm">${(S.name || '').toUpperCase()}</div><div class="zl-br mono">${S.brand} · ${S.brand2}</div></div></div>`;
+    hero.appendChild(c);
+    const sw = c.firstElementChild; let a = .5, w = 0, drag = false, ox = 0;
+    const L0 = 150;
+    const piv = () => { const r = c.getBoundingClientRect(); return { x: r.left, y: r.top }; };
+    sw.addEventListener('pointerdown', (e) => { drag = true; sw.setPointerCapture(e.pointerId); e.preventDefault(); });
+    addEventListener('pointerup', () => drag = false);
+    addEventListener('pointermove', (e) => { if (!drag) return; const p = piv(); a = Math.max(-1.2, Math.min(1.2, Math.atan2(e.clientX - p.x, Math.max(80, e.clientY - p.y)))); w = 0; });
+    addEventListener('zl:done', () => { a = .9; });
+    let lt = performance.now(); (function loop(n) { const dt = Math.min(.04, (n - lt) / 1000); lt = n;
+      if (!drag) { w += (-34 * Math.sin(a) - 1.7 * w) * dt; a += w * dt; }
+      sw.style.transform = `rotate(${a}rad)`; requestAnimationFrame(loop); })(lt);
+  }
+
+  /* ---------- MUSIC PLAYER ---------- */
+  const list = (S.music || []).filter((m) => m.src), au = new Audio(); au.preload = 'metadata';
+  if (!$('#player')) return; let i = 0;
+  const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+  const ul = $('#plList'), btn = $('#plPlay'), seek = $('#plSeek');
+  ul.innerHTML = list.map((m, k) => `<li data-k="${k}"><span>${k + 1}</span><div><b>${m.title}</b><small>${m.artist || ''}</small></div></li>`).join('');
+  function load(k, play) { i = (k + list.length) % list.length; const m = list[i]; au.src = m.src; $('#plTitle').textContent = m.title; $('#plArtist').textContent = m.artist || '';
+    ul.querySelectorAll('li').forEach((li, j) => li.classList.toggle('on', j === i)); if (play) au.play().catch(() => {}); }
+  if (!list.length) { $('#plTitle').textContent = 'Add music in config.js'; return; } load(0);
+  btn.onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
+  $('#plNext').onclick = () => load(i + 1, true); $('#plPrev').onclick = () => load(i - 1, true);
+  ul.onclick = (e) => { const li = e.target.closest('li'); if (li) load(+li.dataset.k, true); };
+  au.onplay = au.onpause = () => { btn.textContent = au.paused ? '▶' : '❚❚'; $('#player').classList.toggle('playing', !au.paused); };
+  au.onended = () => load(i + 1, true); au.onloadedmetadata = () => $('#plDur').textContent = fmt(au.duration);
+  au.ontimeupdate = () => { $('#plCur').textContent = fmt(au.currentTime); if (au.duration) seek.value = au.currentTime / au.duration * 100; };
+  seek.oninput = () => { if (au.duration) au.currentTime = seek.value / 100 * au.duration; };
+  $('#plVol').oninput = (e) => au.volume = +e.target.value; au.volume = .8;
+})();
