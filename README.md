@@ -78,3 +78,10 @@ For example, change all three to a blue (`#2f7cff` / `#5aa0ff` / `47,124,255`) a
 
 ## Credits
 GSAP + ScrollTrigger (GreenSock, free license) · Lenis (MIT) · Fonts: Anton, Manrope, JetBrains Mono, Caveat (SIL Open Font License).
+
+
+## SEO, privacy & HTTPS deployment
+
+The repository includes `sitemap.xml`, `robots.txt`, JSON-LD, social metadata and a privacy policy. Canonical metadata currently targets the standard GitHub Pages URL for this repository (`https://zahid-md-botz.github.io/m-zahid-portfolio/`); update it in `index.html`, `privacy-policy.html`, and `sitemap.xml` if the production domain differs. The consent notice stores only the visitor's Accept/Decline choice in browser local storage.
+
+For Apache hosting, `.htaccess` redirects HTTP requests to HTTPS. `netlify.toml` adds security headers; Netlify's **Force HTTPS** setting should also be enabled in the site's domain settings. For GitHub Pages, enable **Enforce HTTPS** in the repository's Pages settings after HTTPS is available. Static repositories cannot enable that hosting-level toggle through source files alone.

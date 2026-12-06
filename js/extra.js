@@ -35,18 +35,32 @@
     ph.classList.add('has-card');
     const c = document.createElement('div'); c.className = 'zlan';
     c.innerHTML = `<div class="zl-sw"><div class="zl-strap"><span>ZAHID TECHX • ZAHID TECHX • ZAHID TECHX • ZAHID TECHX</span></div><div class="zl-clip"></div>
-<div class="zl-card"><div class="zl-hole"></div><img src="${S.photo || 'assets/img/profile.webp'}" alt="${S.name}"/><div class="zl-dev">DEVELOPER</div><div class="zl-nm">${(S.name || '').toUpperCase()}</div><div class="zl-br mono">${S.brand} · ${S.brand2}</div></div></div>`;
+<div class="zl-card" role="button" tabindex="0" aria-label="Hanging ID card. Tap to flip; drag to swing" aria-pressed="false"><div class="zl-card-inner"><div class="zl-face zl-front"><div class="zl-hole"></div><img src="assets/img/profile.webp" alt="Muhammad Zahid, Zahid Developer, AI Developer and AI Engineer at Zahid TechX — colorful portrait"/><div class="zl-dev">AI DEVELOPER</div><div class="zl-nm">${(S.name || '').toUpperCase()}</div><div class="zl-br mono">${S.brand} · ${S.brand2}</div></div><div class="zl-face zl-back"><div class="zl-hole"></div><img src="assets/img/og-image.jpg" alt="Muhammad Zahid, Zahid Developer, AI Developer and AI Engineer at Zahid TechX — black and white portrait"/><div class="zl-dev">AI ENGINEER</div><div class="zl-nm">${(S.name || '').toUpperCase()}</div><div class="zl-br mono">ZAHID TECHX · BUILDING WHAT'S NEXT</div></div></div></div></div>`;
     hero.appendChild(c);
-    const sw = c.firstElementChild; let a = .5, w = 0, drag = false, ox = 0;
-    const L0 = 150;
-    const piv = () => { const r = c.getBoundingClientRect(); return { x: r.left, y: r.top }; };
-    sw.addEventListener('pointerdown', (e) => { drag = true; sw.setPointerCapture(e.pointerId); e.preventDefault(); });
-    addEventListener('pointerup', () => drag = false);
-    addEventListener('pointermove', (e) => { if (!drag) return; const p = piv(); a = Math.max(-1.2, Math.min(1.2, Math.atan2(e.clientX - p.x, Math.max(80, e.clientY - p.y)))); w = 0; });
+    const sw = c.firstElementChild, card = c.querySelector('.zl-card'); let a = .5, w = 0, drag = false, moved = false, startX = 0, startY = 0, startA = 0, pid = null, flipped = false, clickTarget = null;
+    const setFlip = (value) => { flipped = value; card.classList.toggle('is-flipped', flipped); card.setAttribute('aria-pressed', String(flipped)); };
+    sw.addEventListener('pointerdown', (e) => { if (e.button !== undefined && e.button !== 0) return; drag = true; moved = false; pid = e.pointerId; clickTarget = e.target.closest('.zl-card'); startX = e.clientX; startY = e.clientY; startA = a; sw.setPointerCapture(pid); e.preventDefault(); });
+    sw.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== pid) return; const dx = e.clientX - startX, dy = e.clientY - startY; if (Math.abs(dx) + Math.abs(dy) > 8) moved = true; if (moved) { a = Math.max(-1.25, Math.min(1.25, startA + dx / 170 - dy / 110)); w = 0; } });
+    const release = (e) => { if (!drag || (e && e.pointerId !== pid)) return; drag = false; pid = null; if (!moved && clickTarget) setFlip(!flipped); clickTarget = null; };
+    sw.addEventListener('pointerup', release); sw.addEventListener('pointercancel', release);
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlip(!flipped); } });
     addEventListener('zl:done', () => { a = .9; });
     let lt = performance.now(); (function loop(n) { const dt = Math.min(.04, (n - lt) / 1000); lt = n;
-      if (!drag) { w += (-34 * Math.sin(a) - 1.7 * w) * dt; a += w * dt; }
+      if (!drag) { w += (-26 * Math.sin(a) - 2.5 * w) * dt; a += w * dt; }
       sw.style.transform = `rotate(${a}rad)`; requestAnimationFrame(loop); })(lt);
+  }
+
+  /* ---------- COOKIE PREFERENCE ---------- */
+  const cookieBanner = $('#cookieBanner');
+  if (cookieBanner) {
+    let choice = null;
+    try { choice = localStorage.getItem('zahid-cookie-choice'); } catch (_) {}
+    if (!choice) cookieBanner.hidden = false;
+    cookieBanner.addEventListener('click', (e) => {
+      const button = e.target.closest('[data-cookie-choice]'); if (!button) return;
+      try { localStorage.setItem('zahid-cookie-choice', button.dataset.cookieChoice); } catch (_) {}
+      cookieBanner.hidden = true;
+    });
   }
 
   /* ---------- MUSIC PLAYER ---------- */

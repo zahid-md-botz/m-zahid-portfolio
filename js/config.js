@@ -11,7 +11,7 @@ window.SITE = {
   brand: "Zahid TechX",          // main brand (logo / nav)
   brand2: "Zahid Lab Web",       // second brand
   logoLetter: "Z",               // big letter in the loader
-  tagline: "Developer & Automation Engineer",
+  tagline: "AI Developer & AI Engineer",
   heroLine: "I build websites, bots and automations that work while you sleep — and I edit the photos and videos that make your brand look real.",
   location: "Pakistan · Working worldwide",
   available: "Available for new projects",
@@ -21,7 +21,7 @@ window.SITE = {
   photo: "assets/img/profile.webp",
 
   roles: [
-    "Developer", "Engineer", "Website Builder", "Automation",
+    "AI Developer", "AI Engineer", "Website Builder", "Automation",
     "Bot Creator", "WhatsApp Automation Bot", "Photo Editor", "Video Editor"
   ],
 

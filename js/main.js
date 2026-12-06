@@ -86,7 +86,7 @@
   }
 
   /* counters */
-  $$('[data-count]').forEach((el) => whenShown(el, () => {
+  $$('[data-count]:not(.ten)').forEach((el) => whenShown(el, () => {
     const end = +el.dataset.count, suf = el.dataset.suffix || '';
     if (reduce || !hasGSAP) { el.textContent = end + suf; return; }
     const o = { v: 0 };

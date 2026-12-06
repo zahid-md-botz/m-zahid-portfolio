@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zahid-md-botz.github.io/m-zahid-portfolio/sitemap.xml
