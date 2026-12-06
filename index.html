@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#050506" />
+<meta name="color-scheme" content="dark" />
+<title>Muhammad Zahid — Zahid TechX | Developer · Automation · Bot Creator · Editor</title>
+<meta name="description" content="Muhammad Zahid — Zahid TechX & Zahid Lab Web. Developer, engineer, website builder, automation & WhatsApp bot creator, photo and video editor." />
+<meta property="og:title" content="Muhammad Zahid — Zahid TechX" />
+<meta property="og:description" content="Websites, bots & automation that work — plus edits that look real." />
+<meta property="og:image" content="assets/img/og-image.jpg" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/fonts.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/swarm.css" />
+<link rel="stylesheet" href="css/avatar.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<link rel="stylesheet" href="css/extra.css" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ================= LOADER (scanning page) ================= -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-logo" data-bind="logoLetter">Z</div>
+  <div class="loader-sub mono">initialising agents<span class="dots"></span></div>
+</div>
+
+<!-- noise + vignette + background canvas -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo" aria-label="Home"><span data-bind="brandUpper">ZAHID TECHX</span><i class="logo-dot"></i></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#work" data-magnetic>Work</a>
+    <a href="#services" data-magnetic>Services</a>
+    <a href="#avatar" data-magnetic>Avatar</a>
+    <a href="#about" data-magnetic>About</a>
+    <a href="#journey" data-magnetic>Journey</a>
+    <a href="#contact" data-magnetic>Contact</a>
+  </nav>
+  <div class="nav-right">
+    <span class="status-pill"><i></i><span data-bind="available">Available</span></span>
+    <a class="btn btn-sm btn-ghost" href="#contact" data-magnetic>Let's talk <span class="arr">↗</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#work">Work</a><a href="#services">Services</a><a href="#avatar">Avatar</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  <div class="mm-social" data-render="socialIcons"></div>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-bigword" aria-hidden="true"><span>PORTFOLIO</span></div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <p class="hello script">Hello, I'm</p>
+      <h1 class="hero-name"><span class="line" data-bind="firstLine">MUHAMMAD</span><span class="line"><span data-bind="lastLine">ZAHID</span><i class="sq"></i></span></h1>
+      <p class="hero-role" data-bind="tagline">Developer &amp; Automation Engineer</p>
+      <p class="hero-text" data-bind="heroLine"></p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-red" data-magnetic>See my work <span class="arr">→</span></a>
+        <button class="btn btn-ghost js-introduce" data-magnetic><span class="ic" data-icon="mic"></span> Introduce</button>
+      </div>
+      <p class="hero-loc mono"><span data-icon="pin"></span> <span data-bind="location"></span></p>
+    </div>
+
+    <div class="hero-photo" id="heroPhoto">
+      <div class="photo-ring"></div>
+      <img src="assets/img/profile.webp" alt="Muhammad Zahid" class="photo" data-bind-src="photo" width="1000" height="1000" />
+      <div class="photo-tag mono"><span data-bind="brandUpper">ZAHID TECHX</span> · <span data-bind="brand2Upper">ZAHID LAB WEB</span></div>
+    </div>
+
+    <aside class="hero-right">
+      <p class="hr-quote">Every line of code,<br/>a different solution.</p>
+      <ul class="hero-stats" data-render="heroStats"></ul>
+      <a href="#contact" class="hr-scroll mono">Scroll to explore <span class="scroll-line"></span></a>
+    </aside>
+  </div>
+</section>
+
+<!-- roles marquee -->
+<div class="marquee" aria-label="Roles"><div class="marquee-track" data-render="roleMarquee"></div></div>
+
+<!-- ================= AVATAR ================= -->
+<section class="section avatar-sec" id="avatar">
+  <div class="container avatar-grid">
+    <div class="avatar-stage" id="avatarStage">
+      <div class="stage-glow"></div>
+      <div class="avatar-host" id="avatarMain"></div>
+      <div class="stage-floor"></div>
+      <div class="speak-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="avatar-copy">
+      <p class="eyebrow mono">01 / MEET MY AVATAR</p>
+      <h2 class="h-xl">Talk to <span class="red">me.</span><br/>Before you <span class="red">text me.</span></h2>
+      <p class="lead">My digital twin looks wherever your cursor goes. Hit <b>Introduce</b> and he'll tell you who I am and what I build — in under a minute.</p>
+      <div class="caption-box" id="captionBox" aria-live="polite">
+        <span class="cap-label mono">● LIVE CAPTIONS</span>
+        <p id="captionText">Press “Introduce” to hear my intro.</p>
+      </div>
+      <div class="avatar-controls">
+        <button class="btn btn-red js-introduce" id="introBtn" data-magnetic><span class="ic" data-icon="mic"></span><span class="lbl">Introduce</span></button>
+        <label class="voice-pick"><span class="mono">Voice</span><select id="voiceSelect" aria-label="Voice"></select></label>
+      </div>
+      <p class="tiny mono muted" id="voiceNote">Uses your browser's built-in voice — no download needed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="music"><div class="container music-grid">
+<div><p class="eyebrow mono">MUSIC</p><h2 class="h-xl">A little music.<br/><span class="red">A lot of ideas.</span></h2><p class="lead">Kaam karte waqt jo sunta hoon — play dabao, scroll karte raho, music chalta rahega.</p></div>
+<div class="player" id="player"><div class="pl-top"><div class="pl-cover" id="plCover"><span>♪</span></div><div class="pl-info"><b id="plTitle">—</b><span id="plArtist"></span>
+<input type="range" id="plSeek" min="0" max="100" value="0" step="0.1" aria-label="Seek"><div class="pl-time mono"><span id="plCur">0:00</span><span id="plDur">0:00</span></div>
+<div class="pl-ctl"><button id="plPrev" aria-label="Previous">⏮</button><button id="plPlay" class="main" aria-label="Play">▶</button><button id="plNext" aria-label="Next">⏭</button><input type="range" id="plVol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div></div></div>
+<ul class="pl-list" id="plList"></ul></div></div></section>
+
+<!-- ================= WORK ================= -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono">02 / SELECTED WORK</p>
+        <h2 class="h-xl">Work that <span class="red">speaks.</span></h2>
+      </div>
+      <p class="sec-side">Real products that people use every day — bots, web apps and tools. More case studies coming soon.</p>
+    </div>
+    <div class="projects" data-render="projects"></div>
+  </div>
+</section>
+
+<!-- ================= PLATFORMS ================= -->
+<section class="section platforms" id="platforms">
+  <div class="container">
+    <div class="sec-head small">
+      <div><p class="eyebrow mono">FIND ME EVERYWHERE</p><h3 class="h-md">Been part of <span class="red">the bigger picture.</span></h3></div>
+      <span class="mono muted tiny" data-bind="linkCount"></span>
+    </div>
+  </div>
+  <div class="logo-marquee"><div class="logo-track" data-render="logoMarquee"></div></div>
+  <div class="container links-grid" data-render="linkCards"></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="sec-head">
+      <div><p class="eyebrow mono">03 / SERVICES</p><h2 class="h-xl">What I <span class="red">build.</span></h2></div>
+      <p class="sec-side">One person, eight skills — from the first line of code to the final cut of your promo video.</p>
+    </div>
+    <div class="services" data-render="services"></div>
+  </div>
+</section>
+
+<!-- ================= NUMBERS ================= -->
+<section class="section numbers" id="numbers">
+  <div class="container numbers-grid">
+    <div>
+      <p class="eyebrow mono">04 / THE RESULTS</p>
+      <h2 class="h-xl">The work.<br/><span class="red">The numbers.</span></h2>
+      <div class="big-ten"><span class="flame" data-icon="spark"></span><span class="ten" data-count="50" data-suffix="+">0</span><span class="ten-l mono">projects<br/>shipped</span></div>
+    </div>
+    <ul class="stat-list" data-render="stats"></ul>
+  </div>
+</section>
+
+<!-- ================= RAW → REAL ================= -->
+<section class="section rawreal" id="rawreal">
+  <div class="container rr-grid">
+    <div class="rr-copy">
+      <p class="eyebrow mono">05 / BEFORE &amp; AFTER</p>
+      <h2 class="h-xl">From raw.<br/><span class="red">To real.</span></h2>
+      <p class="lead">Drag the slider. That's what editing does — light, colour, mood and detail, until the picture finally feels real.</p>
+      <p class="mono tiny muted">PHOTO EDIT · COLOUR GRADE · RETOUCH</p>
+    </div>
+    <div class="compare" id="compare">
+      <img src="assets/img/profile.webp" data-bind-src="photo" alt="Edited" class="cmp-after" />
+      <div class="cmp-before-wrap"><img src="assets/img/profile.webp" data-bind-src="photo" alt="Raw" class="cmp-before" /></div>
+      <span class="cmp-tag l mono">RAW</span><span class="cmp-tag r mono">EDITED</span>
+      <div class="cmp-handle" role="slider" tabindex="0" aria-label="Before after slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>⟷</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-main">
+      <p class="eyebrow mono">06 / BEHIND THE CODE</p>
+      <h2 class="h-xl">Not just code.<br/>But <span class="red">solutions that work.</span></h2>
+      <div class="about-cols">
+        <div>
+          <h4 class="mini-h mono">SKILLS</h4>
+          <div class="skills" data-render="skills"></div>
+        </div>
+        <div>
+          <h4 class="mini-h mono">TOOLBOX</h4>
+          <div class="tools" data-render="tools"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="about-side">
+      <p class="about-text">I'm <b data-bind="name">Muhammad Zahid</b> — the person behind <b data-bind="brand">Zahid TechX</b> and <b data-bind="brand2">Zahid Lab Web</b>. I started by editing photos and videos, fell in love with code, and now I build the systems that run businesses on autopilot.</p>
+      <div class="red-card">
+        <span class="mono tiny">MY RULE</span>
+        <p>Don't just build it.<br/>Make it <b>work</b>.<br/>Then make it <b>beautiful</b>.</p>
+        <span class="sign script" data-bind="firstName">Zahid</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section class="section" id="journey">
+  <div class="container">
+    <div class="sec-head">
+      <div><p class="eyebrow mono">07 / THE JOURNEY</p><h2 class="h-xl">Keep moving.<br/><span class="red">Keep building.</span></h2></div>
+    </div>
+    <div class="timeline" data-render="journey"><div class="tl-line"><i></i></div></div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="sec-head">
+      <div><p class="eyebrow mono">08 / KIND WORDS</p><h2 class="h-xl">Little words.<br/><span class="red">Big meaning.</span></h2></div>
+    </div>
+    <div class="testis" data-render="testimonials"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-left">
+      <p class="eyebrow mono">09 / YOUR NEXT PROJECT</p>
+      <h2 class="h-xxl">Let's work<br/>together<i class="sq"></i></h2>
+      <p class="lead">Got an idea, a business to automate or a brand to level up? Let's make it real.</p>
+      <a href="#" class="cta-circle" data-bind-href="primaryContact" target="_blank" rel="noopener" data-magnetic><span>↗</span> Start a conversation</a>
+    </div>
+    <ul class="contact-list" data-render="contactList"></ul>
+    <div class="reel-card" id="reelCard" data-magnetic>
+      <span class="mono tiny">ZAHID TECHX · REEL</span>
+      <canvas id="reelCanvas"></canvas>
+      <h3>MAKE IT<br/><span class="red">FEEL REAL.</span></h3>
+      <button class="play" aria-label="Talk to the avatar"><span data-icon="play"></span></button>
+    </div>
+  </div>
+
+  <div class="container">
+    <form class="cform" id="contactForm" autocomplete="on">
+      <h3 class="cform-title">Tell me about your project</h3>
+      <div class="f-row">
+        <label><span>Your name</span><input name="name" required placeholder="John Doe" /></label>
+        <label><span>Contact (WhatsApp / email)</span><input name="contact" required placeholder="+92 ... or you@mail.com" /></label>
+      </div>
+      <div class="f-chips" role="group" aria-label="Service">
+        <span class="mono tiny muted">I need:</span>
+        <div data-render="formChips"></div>
+      </div>
+      <label class="full"><span>Message</span><textarea name="message" rows="4" required placeholder="A website for my store with a WhatsApp order bot…"></textarea></label>
+      <div class="f-foot">
+        <button class="btn btn-red" type="submit" data-magnetic>Send message <span class="arr">→</span></button>
+        <span class="mono tiny muted" id="formNote">Replies usually within a few hours.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-big" aria-hidden="true"><span data-bind="brandUpper">ZAHID TECHX</span></div>
+    <div class="foot-row">
+      <a href="#home" class="logo"><span data-bind="brandUpper">ZAHID TECHX</span><i class="logo-dot"></i></a>
+      <div class="foot-social" data-render="socialIcons"></div>
+      <a href="#home" class="mono tiny to-top" data-magnetic>Back to top ↑</a>
+    </div>
+    <p class="mono tiny muted copy">© <span id="year"></span> <span data-bind="name"></span> · <span data-bind="brand"></span> · <span data-bind="brand2"></span>. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- floating mini avatar -->
+<button class="mini-avatar" id="miniAvatar" aria-label="Hear my introduction">
+  <span class="mini-bubble">Hi! Tap to hear me 👋</span>
+  <span class="mini-host" id="avatarMini"></span>
+</button>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Libraries (bundled locally — no internet needed) -->
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<!-- Site -->
+<script src="js/config.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/render.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/swarm.js"></script>
+<script src="js/panda.js"></script>
+<script src="js/main.js"></script>
+<script src="js/extra.js"></script>
+</body>
+</html>
