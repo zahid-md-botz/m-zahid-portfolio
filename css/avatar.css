@@ -1,0 +1,43 @@
+/* ================= AVATAR ================= */
+.avatar-sec { overflow: hidden; }
+.avatar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.avatar-stage { position: relative; aspect-ratio: 400 / 460; width: 100%; max-width: 520px; justify-self: center; }
+.stage-glow { position: absolute; inset: 8% 4% 18%; border-radius: 50%; background: radial-gradient(circle, rgba(var(--accent-rgb), .28), transparent 65%); filter: blur(30px); animation: glowp 4s ease-in-out infinite; }
+html.avatar-speaking .stage-glow { animation-duration: .9s; }
+@keyframes glowp { 50% { opacity: .55; transform: scale(1.06); } }
+.avatar-host { position: relative; width: 100%; height: 100%; z-index: 2; }
+.av-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+.stage-floor { position: absolute; left: 10%; right: 10%; bottom: -2%; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(var(--accent-rgb), .35), transparent 70%); filter: blur(8px); z-index: 1; }
+.speak-wave { position: absolute; left: 50%; bottom: -36px; transform: translateX(-50%); display: flex; gap: 4px; align-items: center; height: 26px; opacity: 0; transition: opacity .4s; }
+.speak-wave i { width: 4px; height: 6px; border-radius: 4px; background: var(--accent); animation: wave 1s ease-in-out infinite; animation-play-state: paused; }
+.speak-wave i:nth-child(2) { animation-delay: .1s } .speak-wave i:nth-child(3) { animation-delay: .25s } .speak-wave i:nth-child(4) { animation-delay: .05s } .speak-wave i:nth-child(5) { animation-delay: .3s } .speak-wave i:nth-child(6) { animation-delay: .15s } .speak-wave i:nth-child(7) { animation-delay: .2s }
+html.avatar-speaking .speak-wave { opacity: 1; }
+html.avatar-speaking .speak-wave i { animation-play-state: running; }
+@keyframes wave { 50% { height: 24px; } }
+
+.caption-box { margin-top: 28px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: rgba(255,255,255,.025); min-height: 104px; position: relative; overflow: hidden; }
+.caption-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.cap-label { font-size: .62rem; color: var(--muted); letter-spacing: .2em; }
+html.avatar-speaking .cap-label { color: var(--accent); }
+#captionText { margin-top: 8px; font-size: 1.08rem; line-height: 1.55; color: #9a9aa4; }
+#captionText span { transition: color .2s; }
+#captionText span.said { color: #e8e8ee; }
+#captionText span.now { color: #fff; background: rgba(var(--accent-rgb), .35); border-radius: 4px; padding: 0 2px; }
+.avatar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 22px; }
+.js-introduce.is-speaking { background: #fff; color: #000; }
+.js-introduce.is-speaking .icon { color: var(--accent); }
+.voice-pick { display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border: 1px solid var(--line-2); border-radius: 10px; font-size: .7rem; color: var(--muted); }
+.voice-pick select { background: #111114; border: 0; border-radius: 7px; padding: 8px 10px; max-width: 220px; font-size: .8rem; color: #fff; outline: none; }
+#voiceNote { margin-top: 12px; }
+
+/* mini floating avatar */
+.mini-avatar { position: fixed; right: 22px; bottom: 22px; z-index: 70; width: 78px; height: 78px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #1b0b0e, #070708 70%); border: 1px solid rgba(var(--accent-rgb), .55); box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .4), 0 18px 40px -10px rgba(0,0,0,.8), 0 0 30px rgba(var(--accent-rgb), .25); transition: transform .5s var(--ease), opacity .5s; opacity: 0; transform: translateY(30px) scale(.8); pointer-events: none; }
+.mini-avatar.show { opacity: 1; transform: none; pointer-events: auto; }
+.mini-avatar:hover { transform: scale(1.06); }
+html.avatar-speaking .mini-avatar { animation: pulse 1.4s infinite; }
+.mini-host { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.mini-host .av-svg { filter: none; }
+.mini-bubble { position: absolute; right: 88px; top: 50%; transform: translateY(-50%) translateX(10px); white-space: nowrap; background: #fff; color: #000; font-size: .78rem; font-weight: 700; padding: 9px 13px; border-radius: 12px 12px 4px 12px; opacity: 0; transition: all .5s var(--ease); pointer-events: none; }
+.mini-avatar.hint .mini-bubble { opacity: 1; transform: translateY(-50%); }
+html.avatar-speaking .mini-bubble { opacity: 0 !important; }
+@media (max-width: 680px) { html.bar-open .mini-avatar { bottom: 66px; } html.bar-open .rebuild-fab { opacity: 0; } }
