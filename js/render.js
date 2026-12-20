@@ -62,8 +62,7 @@
       <span class="lc-txt"><b>${esc(l.label)}</b><em class="mono">${esc(l.handle)}</em><small>${esc(l.note)}</small></span>
       <span class="lc-go">${I.get('arrow')}</span>
     </a>`).join('') +
-    `<a class="link-card lc-web" href="https://awan-md.vercel.app" target="_blank" rel="noopener" data-magnetic-soft><span class="lc-ic">${I.get('globe')}</span><span class="lc-txt"><b>Awan MD</b><em class="mono">awan-md.vercel.app</em><small>Web app</small></span><span class="lc-go">${I.get('arrow')}</span></a>` +
-    `<a class="link-card lc-web" href="https://share-filex.wuaze.com" target="_blank" rel="noopener" data-magnetic-soft><span class="lc-ic">${I.get('share')}</span><span class="lc-txt"><b>Share FileX</b><em class="mono">share-filex.wuaze.com</em><small>File sharing</small></span><span class="lc-go">${I.get('arrow')}</span></a>`;
+    `<a class="link-card lc-web" href="https://awan-md.vercel.app" target="_blank" rel="noopener" data-magnetic-soft><span class="lc-ic">${I.get('globe')}</span><span class="lc-txt"><b>Awan MD</b><em class="mono">awan-md.vercel.app</em><small>Web app</small></span><span class="lc-go">${I.get('arrow')}</span></a>`;
 
   R.services = () => S.services.map((s, i) => `
     <article class="svc" data-magnetic-soft>

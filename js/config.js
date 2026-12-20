@@ -47,8 +47,6 @@ window.SITE = {
       desc: "Open-source WhatsApp MD bot — commands, auto-replies, media tools, group management and plugins.", tags: ["Node.js","Baileys","Automation"], art: "bot" },
     { title: "Awan MD", type: "Web App · Bot Dashboard", year: "2025", url: "https://awan-md.vercel.app",
       desc: "Web platform for the Awan MD bot — pairing, deployment and control from one clean interface.", tags: ["Vercel","JavaScript","API"], art: "web" },
-    { title: "Share FileX", type: "File Sharing Platform", year: "2025", url: "https://share-filex.wuaze.com",
-      desc: "Fast file sharing — upload, get a link, share anywhere. Simple, mobile-first and lightweight.", tags: ["PHP","Storage","UI"], art: "share" },
     { title: "Brand Edit Pack", type: "Photo Editing", year: "2024", url: "",
       desc: "Placeholder — add your best photo manipulation / thumbnail / poster work here.", tags: ["Photoshop","Retouch"], art: "photo" },
     { title: "Reels & Promo Edits", type: "Video Editing", year: "2024", url: "",
@@ -116,7 +114,7 @@ window.SITE = {
 
   /* ---------- MUSIC PLAYER: folder me mp3 daalo ya catbox direct link lagao ---------- */
   music: [
-    { title: "Test Track", artist: "Zahid TechX", src: "assets/audio/music/test-track.mp3" }
+    { title: "Al Nazrah Al Akhirah", artist: "Slowed + Reverb", src: "assets/audio/music/al-nazrah-al-akhirah.mp3" }
     /* { title: "Song", artist: "Name", src: "https://files.catbox.moe/xxxxx.mp3" }, */
   ],
 

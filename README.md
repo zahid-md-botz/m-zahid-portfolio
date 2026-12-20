@@ -42,7 +42,7 @@ Open **`js/config.js`**. Everything is in one place:
 - `name`, `firstName`, `brand`, `brand2`, `logoLetter`, `tagline`, `heroLine`, `location`
 - `roles` (the moving marquee)
 - `links` (Telegram, WhatsApp channels, TikTok, Instagram, GitHub): edit `url`, `handle` and `note`
-- `projects`: the first 3 are your real ones (ZaidiF-MD, Awan MD, Share FileX); the rest are placeholders
+- `projects`: the first 2 are your real ones (ZaidiF-MD, Awan MD); the rest are placeholders (Share FileX removed 2026-12-20 — its site is down)
 - `services`, `stats`, `skills`, `tools`, `journey`, `testimonials`: **stats, timeline and testimonials are placeholders. Replace them with real numbers and reviews.**
 - `email`: add an email to show it in the contact section
 - `formEndpoint`: optional. Paste a free Formspree endpoint (https://formspree.io) to receive form messages by email. If you leave it empty, the visitor's message is copied and your Telegram opens.
