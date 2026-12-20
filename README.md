@@ -82,6 +82,6 @@ GSAP + ScrollTrigger (GreenSock, free license) · Lenis (MIT) · Fonts: Anton, M
 
 ## SEO, privacy & HTTPS deployment
 
-The repository includes `sitemap.xml`, `robots.txt`, JSON-LD, social metadata and a privacy policy. Canonical metadata currently targets the standard GitHub Pages URL for this repository (`https://zahid-md-botz.github.io/m-zahid-portfolio/`); update it in `index.html`, `privacy-policy.html`, and `sitemap.xml` if the production domain differs. The consent notice stores only the visitor's Accept/Decline choice in browser local storage.
+The repository includes `sitemap.xml`, `robots.txt`, JSON-LD, social metadata and a privacy policy. Canonical metadata targets the production domain `https://zahid-intro.vercel.app/` (set 2026-12-20 — the old GitHub Pages URL `https://zahid-md-botz.github.io/m-zahid-portfolio/` is 404, GitHub Pages is not enabled for this repo, so it must never be the canonical again). Update it in `index.html`, `privacy-policy.html`, `sitemap.xml` and `robots.txt` if the production domain ever changes. The consent notice stores only the visitor's Accept/Decline choice in browser local storage.
 
 For Apache hosting, `.htaccess` redirects HTTP requests to HTTPS. `netlify.toml` adds security headers; Netlify's **Force HTTPS** setting should also be enabled in the site's domain settings. For GitHub Pages, enable **Enforce HTTPS** in the repository's Pages settings after HTTPS is available. Static repositories cannot enable that hosting-level toggle through source files alone.

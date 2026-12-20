@@ -36,9 +36,9 @@ window.SITE = {
     { id: "telegram",  label: "Telegram Channel",  handle: "@zaiditech",     url: "https://t.me/zaiditech",    note: "Updates, bots & releases" },
     { id: "whatsapp",  label: "WhatsApp Channel",  handle: "Zahid TechX",    url: "https://whatsapp.com/channel/0029Vb8oCzoBFLgTZGo3Y240", note: "Official channel #1" },
     { id: "whatsapp",  label: "WhatsApp Channel",  handle: "Zahid Lab Web",  url: "https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D", note: "Official channel #2" },
-    { id: "tiktok",    label: "TikTok",            handle: "@zahidlabs",     url: "https://www.tiktok.com/@zahidlabs?_r=1&_t=ZN-9AgvcDsmrbC", note: "Edits, reels & tutorials" },
-    { id: "instagram", label: "Instagram",         handle: "@zaiditech33",   url: "https://www.instagram.com/zaiditech33?srtk=MXhpMHIxc3NyaHpwOQ==", note: "Design & behind the scenes" },
-    { id: "github",    label: "GitHub",            handle: "me9900-say",     url: "https://github.com/me9900-say/ZaidiF-Md", note: "Open-source bots & code" }
+    { id: "tiktok",    label: "TikTok",            handle: "@zahidlabs",     url: "https://www.tiktok.com/@zahidlabs", note: "Edits, reels & tutorials" },
+    { id: "instagram", label: "Instagram",         handle: "@zaiditech33",   url: "https://www.instagram.com/zaiditech33", note: "Design & behind the scenes" },
+    { id: "github",    label: "GitHub",            handle: "zahid-md-botz",  url: "https://github.com/zahid-md-botz", note: "Portfolio & code — zahid-md-botz" }
   ],
 
   /* ---------- Projects (first ones are real, rest are placeholders) ---------- */
