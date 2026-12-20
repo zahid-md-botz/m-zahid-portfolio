@@ -260,9 +260,10 @@
       } catch (err) { /* fall through to Telegram */ }
     }
     try { await navigator.clipboard.writeText(msg); } catch (err) { /* clipboard blocked */ }
-    toast('Message copied ✓ — paste it in Telegram to send.');
-    note.textContent = 'Your message is copied. Telegram is opening…';
-    setTimeout(() => window.open(S.primaryContact, '_blank', 'noopener'), 700);
+    const tgUrl = S.primaryContact + '?text=' + encodeURIComponent(msg);
+    toast('Telegram is opening — just hit Send, your message is already written.');
+    note.textContent = 'Telegram is opening with your message ready — just press Send.';
+    setTimeout(() => window.open(tgUrl, '_blank', 'noopener'), 700);
   });
 
   /* ---------------- boot the swarm ---------------- */
