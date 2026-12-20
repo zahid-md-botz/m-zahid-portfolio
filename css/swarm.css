@@ -14,6 +14,12 @@ html.has-swarm-cursor select { cursor: pointer !important; }
 .ag[data-tool="ibeam"] .t-arrow, .ag[data-tool="cross"] .t-arrow { opacity: 0; transform: scale(.4); }
 .ag[data-tool="ibeam"] .t-ibeam, .ag[data-tool="cross"] .t-cross { opacity: 1; transform: scale(1); }
 .ag.leaving { opacity: 0; }
+/* Light trail: 3 small, faint agents only — keeps the effect visible
+   without covering buttons or text. */
+.ag-lite { opacity: .45; width: 12px; height: 12px; }
+.ag-lite svg { width: 12px; height: 12px; }
+.ag-lite .t-arrow path { filter: none; }
+.ag-lite .t-ibeam, .ag-lite .t-cross { display: none; }
 
 /* ---- selection box (handles + label) ---- */
 .ag-sel { position: absolute; left: 0; top: 0; border: 1px solid var(--c); opacity: 0; transition: opacity .18s; pointer-events: none; box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); background: color-mix(in srgb, var(--c) 6%, transparent); }
@@ -61,10 +67,6 @@ html.swarm-running .cur-main { opacity: 0; }
 .agent-bar[data-state="build"] .ab-tour, .agent-bar[data-state="build"] .ab-skip, .agent-bar[data-state="scan"] .ab-skip, .agent-bar[data-state="fin"] .ab-replay { display: inline-grid; }
 .agent-bar[data-state="fin"] .ab-speed { display: none; }
 
-.rebuild-fab { position: fixed; left: 22px; bottom: 22px; z-index: 69; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 99px; background: rgba(16,16,20,.8); border: 1px solid var(--line-2); font-size: .68rem; color: var(--muted); backdrop-filter: blur(10px); opacity: 0; transform: translateY(20px); pointer-events: none; transition: all .5s var(--ease); }
-.rebuild-fab .icon { width: 14px; height: 14px; color: var(--blue); }
-.rebuild-fab.show { opacity: 1; transform: none; pointer-events: auto; }
-.rebuild-fab:hover { color: #fff; border-color: var(--blue); }
 
 /* ================= BLUEPRINT MODE ================= */
 html.bp-mode body::before { content: ''; position: fixed; inset: 0; z-index: 3; pointer-events: none; background:

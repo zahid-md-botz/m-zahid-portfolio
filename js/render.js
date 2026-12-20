@@ -13,7 +13,7 @@
     firstLine: parts.slice(0, -1).join(' ').toUpperCase() || parts[0].toUpperCase(),
     lastLine: parts.length > 1 ? parts[parts.length - 1].toUpperCase() : '',
     tagline: S.tagline, heroLine: S.heroLine, location: S.location, available: S.available,
-    logoLetter: S.logoLetter, linkCount: S.links.length + ' CHANNELS · ALL LIVE',
+    logoLetter: S.logoLetter, linkCount: (S.links.length + 1) + ' CHANNELS · ALL LIVE',   // +1: the extra Awan MD card rendered in R.linkCards
     photo: S.photo, primaryContact: S.primaryContact
   };
   $$('[data-bind]').forEach((el) => { const v = binds[el.dataset.bind]; if (v != null) el.textContent = v; });
@@ -79,10 +79,6 @@
   R.journey = () => '<div class="tl-line"><i></i></div>' + S.journey.map((j, i) => `
     <div class="tl-item ${i % 2 ? 'r' : 'l'}"><span class="tl-dot"></span>
       <span class="tl-year">${esc(j.year)}</span><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p></div>`).join('');
-
-  R.testimonials = () => S.testimonials.map((t) => `
-    <figure class="testi"><span class="q">${I.get('quote')}</span><blockquote>“${esc(t.quote)}”</blockquote>
-      <figcaption><span class="av">${esc(t.name.charAt(0))}</span><span><b>${esc(t.name)}</b><em>${esc(t.role)}</em></span></figcaption></figure>`).join('');
 
   R.contactList = () => {
     const pick = [S.links[0], S.links[2], S.links[5], S.links[4]];

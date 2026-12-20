@@ -1,7 +1,7 @@
 /* =====================================================================
    SITE CONFIG — edit THIS file to change name, branding, text & links.
    Everything on the page (hero, avatar speech, projects, socials,
-   services, stats, timeline, testimonials, footer) is read from here.
+   services, stats, timeline, footer) is read from here.
    Colours / fonts live in css/style.css  →  :root { --accent ... }
    ===================================================================== */
 window.SITE = {
@@ -41,18 +41,12 @@ window.SITE = {
     { id: "github",    label: "GitHub",            handle: "zahid-md-botz",  url: "https://github.com/zahid-md-botz", note: "Portfolio & code — zahid-md-botz" }
   ],
 
-  /* ---------- Projects (first ones are real, rest are placeholders) ---------- */
+  /* ---------- Projects ---------- */
   projects: [
     { title: "ZaidiF-MD", type: "WhatsApp Multi-Device Bot", year: "2025", url: "https://github.com/me9900-say/ZaidiF-Md",
-      desc: "Open-source WhatsApp MD bot — commands, auto-replies, media tools, group management and plugins.", tags: ["Node.js","Baileys","Automation"], art: "bot" },
+      desc: "Open-source WhatsApp MD bot created by Faizan — commands, auto-replies, media tools, group management and plugins.", tags: ["Node.js","Baileys","Automation"], art: "bot" },
     { title: "Awan MD", type: "Web App · Bot Dashboard", year: "2025", url: "https://awan-md.vercel.app",
-      desc: "Web platform for the Awan MD bot — pairing, deployment and control from one clean interface.", tags: ["Vercel","JavaScript","API"], art: "web" },
-    { title: "Brand Edit Pack", type: "Photo Editing", year: "2024", url: "",
-      desc: "Placeholder — add your best photo manipulation / thumbnail / poster work here.", tags: ["Photoshop","Retouch"], art: "photo" },
-    { title: "Reels & Promo Edits", type: "Video Editing", year: "2024", url: "",
-      desc: "Placeholder — add your reels, promos or YouTube edits here.", tags: ["Premiere","CapCut","Motion"], art: "video" },
-    { title: "Business Automation", type: "Automation Flow", year: "2024", url: "",
-      desc: "Placeholder — order alerts, auto-replies, CRM sync and scheduled reports for a client.", tags: ["n8n","APIs","Webhooks"], art: "auto" }
+      desc: "Web platform for the Awan MD bot — pairing, deployment and control from one clean interface.", tags: ["Vercel","JavaScript","API"], art: "web" }
   ],
 
   /* ---------- Services ---------- */
@@ -89,15 +83,8 @@ window.SITE = {
   journey: [
     { year: "2026", title: "Zahid TechX — Studio", text: "Websites, bots and automation for clients worldwide." },
     { year: "2025", title: "Zahid Lab Web",        text: "Launched web tools: Awan MD and Share FileX." },
-    { year: "2024", title: "WhatsApp Bot Builder", text: "Released ZaidiF-MD, the open-source multi-device bot." },
+    { year: "2024", title: "WhatsApp Bot Builder", text: "Started with ZaidiF-MD, the open-source multi-device WhatsApp bot — created by Faizan." },
     { year: "2023", title: "Editor & Creator",     text: "Started photo & video editing for creators and brands." }
-  ],
-
-  /* ---------- Testimonials (placeholders) ---------- */
-  testimonials: [
-    { quote: "The bot replies to our customers 24/7. Orders went up and our team finally sleeps.", name: "Client Name", role: "Online Store Owner" },
-    { quote: "Fast delivery, clean website and he explained everything clearly. Highly recommended.", name: "Client Name", role: "Small Business" },
-    { quote: "The edits looked premium — our reels started getting real engagement.", name: "Client Name", role: "Content Creator" }
   ],
 
   /* ---------- AVATAR SPEECH ----------

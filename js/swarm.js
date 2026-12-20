@@ -47,11 +47,6 @@
   document.body.appendChild(bar);
   const $b = (s) => bar.querySelector(s);
 
-  const fab = document.createElement('button');
-  fab.className = 'rebuild-fab mono'; fab.type = 'button';
-  fab.innerHTML = (window.ICONS ? window.ICONS.get('replay') : '↻') + '<span>Rebuild</span>';
-  document.body.appendChild(fab);
-
   /* main cursor (desktop) */
   let cur = null;
   if (fine && !reduce) {
@@ -222,10 +217,9 @@
   $b('.ab-close').addEventListener('click', () => { if (mode === 'build' || mode === 'scan') skip(); hideBar(); });
   $b('.ab-skip').addEventListener('click', skip);
   $b('.ab-replay').addEventListener('click', replay);
-  fab.addEventListener('click', replay);
 
-  function showBar(state) { bar.dataset.state = state; bar.classList.add('show'); fab.classList.remove('show'); html.classList.add('bar-open'); }
-  function hideBar() { bar.classList.remove('show'); html.classList.remove('bar-open'); if (mode === 'follow' || mode === 'done') setTimeout(() => fab.classList.add('show'), 500); }
+  function showBar(state) { bar.dataset.state = state; bar.classList.add('show'); html.classList.add('bar-open'); }
+  function hideBar() { bar.classList.remove('show'); html.classList.remove('bar-open'); }
 
   const scroller = () => window.__lenis;
   function scrollToY(y, dur, cb) {
@@ -291,7 +285,7 @@
     if (scrollY > innerHeight * .5) scrollToY(0, 2.2);
     try { localStorage.setItem('zt-built', '1'); } catch (e) { /* ignore */ }
     tick(1200, .05); setTimeout(() => tick(1800, .05), 90);
-    setTimeout(() => { mode = 'follow'; if (!fine) dismissAgents(); }, 900);
+    setTimeout(() => { mode = 'follow'; if (!fine) dismissAgents(); else lightenTrail(); }, 900);
     setTimeout(hideBar, 7000);
   }
 
@@ -300,9 +294,21 @@
     setTimeout(() => { agents.forEach((a) => { a.el.remove(); a.sel.remove(); }); agents.length = 0; }, 1200);
   }
 
+  /* Light trail: at most 3 small, faint agents following the cursor.
+     Zahid's call (2026-12-20): keep the effect, but light — the old
+     16–30 agent rainbow ring covered buttons and text. */
+  function lightenTrail() {
+    while (agents.length > 3) { const a = agents.pop(); a.el.remove(); a.sel.remove(); }
+    agents.forEach((a) => { a.el.classList.add('ag-lite'); a.state = 'idle'; a.task = null; a.sel.classList.remove('on'); });
+    if (!agents.length && fine && !reduce) {
+      for (let i = 0; i < 3; i++) { const a = spawn(mouse.x + rand(-30, 30), mouse.y + rand(-10, 30)); a.el.classList.add('ag-lite'); }
+    }
+    updateFaces();
+  }
+
   function replay() {
     if (mode === 'build' || mode === 'scan') return;
-    hideBar(); fab.classList.remove('show');
+    hideBar();
     if (!agents.length) { /* re-spawn handled by start */ }
     scrollToY(0, .8, () => {
       mode = 'scan';
@@ -494,9 +500,8 @@
     else {
       document.getElementById('loader') && document.getElementById('loader').classList.add('hide');
       mode = 'follow';
-      if (fine && !reduce) for (let i = 0; i < Math.min(16, CFG.agentsDesktop); i++) spawn(innerWidth / 2 + rand(-200, 200), innerHeight + 50);
+      lightenTrail();
       dispatchEvent(new CustomEvent('swarm:skipped'));
-      setTimeout(() => fab.classList.add('show'), 1200);
     }
   }
   window.SWARM = { boot, skip, replay, get mode() { return mode; }, debug() { refreshRects(); const st = {}; agents.forEach((a) => st[a.state] = (st[a.state] || 0) + 1); const iv = layers.filter((l) => !l.done && l.r && inView(l.r)); return { built, total: layers.length, st, inView: iv.length, free: iv.filter((l) => !l.claimed).length, tourBusy, touring, fps: frameNo }; } };

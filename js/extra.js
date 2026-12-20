@@ -11,7 +11,7 @@
   const N = innerWidth < 700 ? 4 : 6, cur = Array.from({ length: N }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, tx: 0, ty: 0, c: ['#ff2a3d', '#4da3ff', '#ffd23f', '#3ddc97', '#c084fc', '#ff8a3c'][i % 6], tr: [] }));
   const pick = (a) => { a.tx = (.1 + Math.random() * .8) * W; a.ty = (.12 + Math.random() * .76) * H; };
   cur.forEach(pick); let tmr = 0;
-  const DUR = reduce ? 3000 : 11000; let t0 = performance.now(), done = false;
+  const DUR = reduce ? 400 : 900; let t0 = performance.now(), done = false;
   const ease = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
   function frame(now) {
     if (done) return; const p = Math.min(1, (now - t0) / DUR), v = Math.round(ease(p) * 100);
@@ -44,7 +44,7 @@
     const release = (e) => { if (!drag || (e && e.pointerId !== pid)) return; drag = false; pid = null; if (!moved && clickTarget) setFlip(!flipped); clickTarget = null; };
     sw.addEventListener('pointerup', release); sw.addEventListener('pointercancel', release);
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlip(!flipped); } });
-    addEventListener('zl:done', () => { a = .9; });
+    addEventListener('zl:done', () => { a = .3; });
     let lt = performance.now(); (function loop(n) { const dt = Math.min(.04, (n - lt) / 1000); lt = n;
       if (!drag) { w += (-26 * Math.sin(a) - 2.5 * w) * dt; a += w * dt; }
       sw.style.transform = `rotate(${a}rad)`; requestAnimationFrame(loop); })(lt);

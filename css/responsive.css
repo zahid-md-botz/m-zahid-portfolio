@@ -56,8 +56,6 @@
   .ab-icon { width: 28px; }
   .mini-avatar { width: 64px; height: 64px; right: 14px; bottom: 14px; }
   .mini-bubble { right: 74px; }
-  .rebuild-fab { left: 14px; bottom: 14px; }
-  .rebuild-fab span { display: none; }
   .bp-ruler-x { height: 10px; } .bp-ruler-y { width: 10px; top: 10px; }
   .big-ten { margin-top: 26px; }
   .stat-l { font-size: .72rem; }

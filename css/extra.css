@@ -11,7 +11,6 @@ html.zl-lock,html.zl-lock body{overflow:hidden}
 /* ID card */
 .hero-photo.has-card>*{visibility:hidden}.hero-photo.has-card{min-height:420px}
 .zlan{position:absolute;top:0;right:calc(50% - 150px);width:0;height:0;z-index:5}
-@media(min-width:1000px){.zlan{right:12%}}
 .zl-sw{position:absolute;left:0;top:0;width:0;transform-origin:0 0;cursor:grab;touch-action:none}.zl-sw:active{cursor:grabbing}
 .zl-strap{position:absolute;left:-13px;top:-40px;width:26px;height:200px;background:#111;border:1px solid #2a2a30;overflow:hidden}
 .zl-strap span{position:absolute;left:50%;top:0;writing-mode:vertical-rl;font:700 9px/26px Manrope,sans-serif;letter-spacing:.2em;color:#ddd;white-space:nowrap;transform:translateX(-50%)}
